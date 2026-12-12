@@ -1,0 +1,27 @@
+# Composer dependencies
+/vendor/
+
+# Database and email credentials
+/config/database.php
+/includes/mailer.php
+
+# Uploaded user files
+/uploads/documents/*
+!/uploads/documents/.htaccess
+
+/uploads/listings/*
+!/uploads/listings/.htaccess
+
+/uploads/profiles/*
+
+# Testing files
+/test_email.php
+
+# Temporary files
+*.log
+.DS_Store
+.vscode/
+.env
+.env.*
+/config/encryption.php
+/includes/email_encryption.php

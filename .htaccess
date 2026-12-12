@@ -1,0 +1,57 @@
+# =========================================================
+# Smart Roommate Finder - Security Configuration
+# =========================================================
+
+# ---------------------------------------------------------
+# Disable Directory Listing
+# ---------------------------------------------------------
+
+Options -Indexes
+
+
+# ---------------------------------------------------------
+# Protect Sensitive Files
+# ---------------------------------------------------------
+
+<FilesMatch "^(composer\.json|composer\.lock|\.env|\.gitignore)$">
+    Require all denied
+</FilesMatch>
+
+
+# ---------------------------------------------------------
+# Protect Configuration / Include Files
+# ---------------------------------------------------------
+
+<FilesMatch "\.(ini|log|sql|bak|backup|old)$">
+    Require all denied
+</FilesMatch>
+
+
+# ---------------------------------------------------------
+# Security Headers
+# ---------------------------------------------------------
+
+<IfModule mod_headers.c>
+
+    # Prevent MIME type sniffing
+    Header always set X-Content-Type-Options "nosniff"
+
+    # Prevent the website from being embedded in frames
+    Header always set X-Frame-Options "SAMEORIGIN"
+
+    # Control referrer information
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+
+    # Disable unnecessary browser features
+    Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+
+</IfModule>
+
+
+# ---------------------------------------------------------
+# Prevent Access to Hidden Files
+# ---------------------------------------------------------
+
+<FilesMatch "^\.">
+    Require all denied
+</FilesMatch>
